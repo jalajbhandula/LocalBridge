@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LocalBridge | Side panel</title>
+    <link rel="stylesheet" href="sidepanel.css">
+  </head>
+  <body>
+    <main>
+      <header class="brand">
+        <div class="mark" aria-hidden="true">LB</div>
+        <div>
+          <h1>LocalBridge</h1>
+          <p class="subtitle" id="subtitle">Local browser control bridge</p>
+        </div>
+        <span id="badge" class="badge">disconnected</span>
+      </header>
+
+      <section class="panelCard" aria-labelledby="agentsTitle">
+        <h2 id="agentsTitle">Agents</h2>
+        <p class="muted">Local agent identities authenticated against this daemon.</p>
+        <ul id="agentsList" class="list"></ul>
+      </section>
+
+      <section class="panelCard" aria-labelledby="permissionsTitle">
+        <h2 id="permissionsTitle">Site permissions</h2>
+        <p class="muted">Capabilities granted per site origin.</p>
+        <ul id="permissionsList" class="list"></ul>
+      </section>
+
+      <section class="panelCard" aria-labelledby="approvalsTitle">
+        <h2 id="approvalsTitle">Active approvals</h2>
+        <ul id="approvalsList" class="list"></ul>
+      </section>
+
+      <section class="panelCard" aria-labelledby="logsTitle">
+        <h2 id="logsTitle">Recent activity</h2>
+        <p class="muted">Metadata-only events. No page text, form values, or tokens.</p>
+        <ol id="logsList" class="list logs"></ol>
+      </section>
+
+      <section class="panelCard danger" aria-labelledby="emergencyTitle">
+        <h2 id="emergencyTitle">Emergency stop</h2>
+        <p class="muted">Block all browser control immediately.</p>
+        <button id="emergencyToggle" type="button">Activate emergency stop</button>
+      </section>
+    </main>
+    <script type="module" src="sidepanel.js"></script>
+  </body>
+</html>

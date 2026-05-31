@@ -1,0 +1,57 @@
+name: Bug report
+description: Report a reproducible LocalBridge bug.
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not include secrets, tokens, browser cookies, screenshots, PDFs, or private browser data.
+        For vulnerabilities, use the private reporting process in docs/SECURITY.md instead of this public form.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What went wrong?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction steps
+      description: List the smallest safe steps that reproduce the issue.
+      placeholder: |
+        1. Run ...
+        2. Load ...
+        3. Observe ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: LocalBridge version or commit
+      placeholder: 0.1.0 or commit SHA
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: macOS version, Node version, browser name/version
+  - type: textarea
+    id: logs
+    attributes:
+      label: Sanitized logs or output
+      description: Include only redacted output. Do not paste tokens, cookies, headers, page text, or capture payloads.
+      render: text

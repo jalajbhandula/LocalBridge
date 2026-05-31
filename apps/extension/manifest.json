@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "LocalBridge",
+  "version": "0.1.0",
+  "description": "Source-auditable localhost browser control bridge for local agents.",
+  "default_locale": "en",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA148E2vkkO908ngQHjkGBHah7FJJRKZ6E720aYwiQkeSx2HTacJxXJVJGNKnEWmD2zNaX3lkB6uEUd6fAnxZB6ORwh6tED89YEez2SZBSsQUdp6afHgKNJ/h4CbdIBhOfKA1JTF1nVTLjJM0RXMsPSTYPr7dXCAWmjlcK5yWrwjmKV/jdfFLT4wMoJ36vcRNS/3GVHNyg9i7mWmCCIlXaYHIRqHutalGnshTAalMwduR9uGljNcRdxkR5A+87s1DhUKtULmdE3K3PFuXCYbT+87AzvvuCcg6MHuGrmviUSd4hKR8vX5YYPEPGRZIReIwLCA7ome3HtoetfpY0JdU8XwIDAQAB",
+  "icons": {
+    "16": "icon/16.png",
+    "32": "icon/32.png",
+    "48": "icon/48.png",
+    "128": "icon/128.png"
+  },
+  "permissions": [
+    "debugger",
+    "tabs",
+    "activeTab",
+    "storage",
+    "alarms",
+    "tabGroups",
+    "windows",
+    "sidePanel"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "src/background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "LocalBridge",
+    "default_popup": "popup/popup.html"
+  },
+  "side_panel": {
+    "default_path": "sidepanel/sidepanel.html"
+  }
+}

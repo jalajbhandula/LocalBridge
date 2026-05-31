@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LocalBridge</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main>
+      <header class="brand">
+        <div class="mark" aria-hidden="true">LB</div>
+        <h1>LocalBridge</h1>
+      </header>
+
+      <section class="hero" id="hero" aria-live="polite">
+        <div class="signal" aria-hidden="true">
+          <svg class="signalIcon" viewBox="0 0 24 24" focusable="false">
+            <path d="M5 11.4a10.2 10.2 0 0 1 14 0"></path>
+            <path d="M8.6 15a5.1 5.1 0 0 1 6.8 0"></path>
+            <circle cx="12" cy="19" r="1.5"></circle>
+          </svg>
+        </div>
+        <h2 id="stateTitle">Checking LocalBridge</h2>
+        <p id="stateDetail">Waiting for daemon status.</p>
+        <div class="heroActions">
+          <span id="status" aria-label="Connection status">Disconnected</span>
+        </div>
+      </section>
+
+      <section class="guide">
+        <p><strong id="trustMode">Trusted mode</strong>. Local only. No telemetry. Sensitive actions still ask first.</p>
+      </section>
+
+      <section class="onboarding" id="onboarding" aria-labelledby="onboardingTitle" hidden>
+        <h3 id="onboardingTitle">Set up LocalBridge</h3>
+        <p>Three quick steps to start safe local browser control.</p>
+        <ol>
+          <li>Run <code>~/.localbridge/bin/localbridge bootstrap --agent local-agent</code></li>
+          <li>Reload this extension to complete pairing.</li>
+          <li>Run browser commands directly from your local agent.</li>
+        </ol>
+      </section>
+
+      <section class="permissions" id="permissionsSection" aria-labelledby="permissionsTitle" hidden>
+        <div class="row">
+          <div>
+            <h3 id="permissionsTitle">Site permissions</h3>
+            <p>Per-site capabilities for the current page.</p>
+          </div>
+          <strong id="origin">Unavailable</strong>
+        </div>
+        <p id="siteNotice" class="siteNotice" hidden>Approve this site before browser control.</p>
+        <div class="grid" id="capabilities">
+          <label><input type="checkbox" data-capability="read"> Read</label>
+          <label><input type="checkbox" data-capability="click"> Click</label>
+          <label><input type="checkbox" data-capability="type"> Type</label>
+          <label><input type="checkbox" data-capability="upload"> Upload</label>
+          <label><input type="checkbox" data-capability="network"> Network</label>
+          <label><input type="checkbox" data-capability="export"> Export</label>
+          <label><input type="checkbox" data-capability="evaluate"> Evaluate</label>
+        </div>
+      </section>
+
+      <section class="approvals" aria-labelledby="approvalsTitle">
+        <div class="row">
+          <div>
+            <h3 id="approvalsTitle">Sensitive confirmations</h3>
+            <p>Scoped access for sensitive browser actions.</p>
+          </div>
+        </div>
+        <label for="approvalAction">Sensitive action</label>
+        <select id="approvalAction">
+          <option value="screenshot">Screenshot</option>
+          <option value="save_as_pdf">PDF export</option>
+          <option value="upload">Upload</option>
+          <option value="evaluate">Evaluate</option>
+          <option value="network detail">Network detail</option>
+        </select>
+        <button id="approve">Approve once (60s)</button>
+        <p id="approvalStatus" class="approvalStatus" role="status" aria-live="polite"></p>
+        <div id="activeApprovals" class="activeApprovals" aria-live="polite"></div>
+      </section>
+
+      <section class="warning">
+        <p>Emergency stop blocks browser control immediately.</p>
+        <button id="emergencyStop">Emergency stop</button>
+      </section>
+
+      <details>
+        <summary>Advanced</summary>
+        <section>
+          <div class="row">
+            <span>Browser connection</span>
+            <strong id="connectionLabel">Automatic</strong>
+          </div>
+          <div class="row">
+            <span>Daemon URL</span>
+            <strong id="daemonUrl">ws://127.0.0.1:17321/ws</strong>
+          </div>
+          <div class="row">
+            <span>Version</span>
+            <strong id="versionInfo">Unavailable</strong>
+          </div>
+          <div class="row">
+            <span>Capabilities</span>
+            <strong id="capabilitiesInfo">Unavailable</strong>
+          </div>
+          <button id="connectionControl" type="button" hidden>Pause connection</button>
+          <button id="testConnection" type="button">Test connection</button>
+          <p id="connectionTestStatus" class="approvalStatus" role="status" aria-live="polite"></p>
+          <button id="openSidePanel" class="sidePanelLink" type="button">Open side panel</button>
+        </section>
+      </details>
+    </main>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

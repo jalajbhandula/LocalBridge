@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LocalBridge Fixture</title>
+    <style>
+      body { font-family: system-ui, sans-serif; margin: 32px; max-width: 720px; }
+      label, button, input { display: block; margin: 10px 0; }
+      button { padding: 8px 12px; }
+      #result { min-height: 24px; padding: 8px; border: 1px solid #ccc; }
+    </style>
+  </head>
+  <body>
+    <h1>LocalBridge Fixture</h1>
+    <p id="status">Ready</p>
+    <label>
+      Name
+      <input id="name" name="name" placeholder="Name">
+    </label>
+    <label>
+      Upload
+      <input id="upload" type="file">
+    </label>
+    <button id="click-target" type="button">Click target</button>
+    <button id="submit-target" type="submit">Submit target</button>
+    <div id="result" role="status"></div>
+    <script>
+      document.querySelector("#click-target").addEventListener("click", () => {
+        document.querySelector("#result").textContent = "clicked";
+      });
+      document.querySelector("#name").addEventListener("input", (event) => {
+        document.querySelector("#status").textContent = event.target.value;
+      });
+    </script>
+  </body>
+</html>

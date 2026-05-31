@@ -1,0 +1,36 @@
+name: Feature request
+description: Suggest a focused improvement for LocalBridge.
+title: "[Feature]: "
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Keep requests focused on local, source-auditable browser control. Do not include secrets or private browser data.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What user or agent workflow is blocked today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      description: What should LocalBridge do differently?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: What workaround or smaller option have you considered?
+  - type: textarea
+    id: security
+    attributes:
+      label: Security and privacy impact
+      description: Does this touch permissions, approvals, tokens, logs, captures, or browser data?
+    validations:
+      required: true

@@ -1,0 +1,38 @@
+{
+  "name": "localbridge",
+  "version": "0.1.0",
+  "description": "Source-auditable localhost browser control bridge for local agents.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jalajbhandula/LocalBridge.git"
+  },
+  "bugs": {
+    "url": "https://github.com/jalajbhandula/LocalBridge/issues"
+  },
+  "homepage": "https://github.com/jalajbhandula/LocalBridge#readme",
+  "keywords": [
+    "browser-automation",
+    "chrome-extension",
+    "localhost",
+    "local-first",
+    "ai-agents"
+  ],
+  "scripts": {
+    "check:source": "node scripts/check-source.mjs",
+    "test": "node scripts/run-tests.mjs",
+    "build": "npm run check:source && npm test",
+    "build:extension": "node scripts/build-extension.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint ."
+  },
+  "engines": {
+    "node": ">=22.6.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.19",
+    "eslint": "^10.4.0",
+    "typescript": "^5.9.3"
+  }
+}

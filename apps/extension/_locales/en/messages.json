@@ -1,0 +1,14 @@
+{
+  "description": {
+    "message": "LocalBridge browser assistant for local agents. Open pages, click, fill forms, export approved artifacts, and automate local browser tasks."
+  },
+  "readyMessage": {
+    "message": "Browser assistant is ready"
+  },
+  "notReadyMessage": {
+    "message": "Browser assistant is not ready"
+  },
+  "fixedDaemonUrl": {
+    "message": "ws://127.0.0.1:17321/ws"
+  }
+}
